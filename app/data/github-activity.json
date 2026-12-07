@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-07",
   "repos": [
+    {
+      "name": "CareerPilot-AI",
+      "url": "https://github.com/JatinMangla/CareerPilot-AI",
+      "description": "",
+      "caseStudy": "careerpilot-ai",
+      "commit": {
+        "subject": "Record that the apply rework was verified against the live site",
+        "url": "https://github.com/JatinMangla/CareerPilot-AI/commit/301d19876ab3d73670c117f7dba898362b0037d1",
+        "date": "2026-12-07"
+      }
+    },
     {
       "name": "potli-releases",
       "url": "https://github.com/JatinMangla/potli-releases",
@@ -21,17 +32,6 @@
         "subject": "Docs: the Coder hardening verified live on Kaggle",
         "url": "https://github.com/JatinMangla/personal-voice-assistant/commit/b7cffdac740a26cb213095888dd795cf78d963a4",
         "date": "2026-11-02"
-      }
-    },
-    {
-      "name": "CareerPilot-AI",
-      "url": "https://github.com/JatinMangla/CareerPilot-AI",
-      "description": "",
-      "caseStudy": "careerpilot-ai",
-      "commit": {
-        "subject": "Handoff doc: the 2026-11-01 work is deployed",
-        "url": "https://github.com/JatinMangla/CareerPilot-AI/commit/05df7f72a80818a281019327a4f72bd9cb493452",
-        "date": "2026-11-01"
       }
     },
     {
