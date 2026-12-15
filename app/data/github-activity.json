@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-15",
   "repos": [
+    {
+      "name": "personal-voice-assistant",
+      "url": "https://github.com/JatinMangla/personal-voice-assistant",
+      "description": "",
+      "caseStudy": null,
+      "commit": {
+        "subject": "Coder: the answer that was only an announcement, and a reranker dead all run",
+        "url": "https://github.com/JatinMangla/personal-voice-assistant/commit/c7853949fc5e4896d09838fc2895461868f2ab37",
+        "date": "2026-12-11"
+      }
+    },
     {
       "name": "CareerPilot-AI",
       "url": "https://github.com/JatinMangla/CareerPilot-AI",
@@ -21,17 +32,6 @@
         "subject": "Initial commit",
         "url": "https://github.com/JatinMangla/potli-releases/commit/2fa66863cf55bd3ecb5f669336b770b4e1c0f050",
         "date": "2026-11-07"
-      }
-    },
-    {
-      "name": "personal-voice-assistant",
-      "url": "https://github.com/JatinMangla/personal-voice-assistant",
-      "description": "",
-      "caseStudy": null,
-      "commit": {
-        "subject": "Docs: the Coder hardening verified live on Kaggle",
-        "url": "https://github.com/JatinMangla/personal-voice-assistant/commit/b7cffdac740a26cb213095888dd795cf78d963a4",
-        "date": "2026-11-02"
       }
     },
     {
