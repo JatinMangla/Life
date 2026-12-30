@@ -6,6 +6,7 @@ import { CareerScene } from './career-scene';
 import { NetworkScene } from './network-scene';
 import type { SceneProps } from './types';
 import { VaultScene } from './vault-scene';
+import { VoiceScene } from './voice-scene';
 
 /**
  * The procedural 3D scene for each project that has no honest product
@@ -17,6 +18,7 @@ const scenes: Partial<Record<ProjectSlug, ComponentType<SceneProps>>> = {
   'analytics-mcp-server': NetworkScene,
   'careerpilot-ai': CareerScene,
   'kundli-predict': AstrolabeScene,
+  'insurance-voice-assistant': VoiceScene,
 };
 
 /** Projects with a scene; the test checks every project has a 3D preview. */

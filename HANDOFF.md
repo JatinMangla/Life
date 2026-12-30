@@ -210,11 +210,54 @@ Verified: typecheck, lint, 119 unit, build, 61 e2e on the production build.
 Not verified on a physical iPad — WebKit on Windows has no backdrop blur and
 different GPU limits.
 
+### Branch `live-demos` (2026-12-30)
+
+Goal: clients ask to see the real apps, which are private. Each now has a
+sandbox demo in the style of mera.work/interactive-demo.
+
+- **Routes:** `/demo/{personal-vault,insurance-voice-assistant,
+  analytics-mcp-server,careerpilot-ai,kundli-predict}`, listed in
+  `app/data/demos.ts`. Case studies, home cards and the e2e page list follow
+  that file. Demos are noindex and not in the sitemap: visitors open them from
+  the site.
+- **New project:** Insurance Voice Assistant (kind `hackathon`), with a case
+  study, 3D scene and demo. It is a prototype for agents who sell SBI Life, not
+  an SBI Life product; keep saying so, use no SBI logo, and keep the demo's
+  insurance plans invented.
+- **Also on growDhandha** (`D:\git\website`), at the owner's request: this
+  site is for jobs, that one for clients. Edit demos here only, then run
+  `npm run sync-demos` there. Only `demo-host.tsx` differs per site, so demo
+  files must not import the router, theme or site data; `demo-route.ts` holds
+  the Remix-only helpers.
+- Load-time reduction corrected from 40% to 30% (owner, 2026-12-30), matching
+  the résumé and growDhandha.
+- **Owner's choices:** Mera Monitor links to the employer's official demo and is
+  never rebuilt here; Screen Coach has no demo; the demos are a more polished
+  design than the real apps, with the same features.
+- **Shared kit** (`app/components/demo/`): shell, tour, UI parts, charts. The
+  screen lives in the URL hash and is applied only after hydration (the server
+  never sees a hash). `app/utils/demo-route.ts` must not import
+  `@remix-run/node`: it also runs in the browser, and that import crashed every
+  demo.
+- All data is fictional and AI replies are simulated and labelled. The MCP demo
+  stays anonymous (`demos.test.ts` checks). Vault encryption is real Web Crypto.
+- Kundli charts and panchang (`generated.ts`) were precomputed with the real
+  engine from the `predict` repo, for 2026–2030; regenerate before 2031.
+- Building while the dev server runs can stop the dev server (EBUSY on
+  `build/`). Restart it.
+
+Verified: typecheck, lint, 188 unit, build, 134 e2e on the production build,
+and a WebKit walkthrough of every demo (on growDhandha too, where WebKit needs
+https: its CSP upgrades requests, so plain localhost loads no scripts). Not run: a physical iPad,
+Lighthouse on the demo pages.
+
 ## Waiting on the owner
 
+0. ~~Kundli case study out of date~~ — now says Claude first with Gemini as
+   fallback, and 140+ tests (145 passed on 2026-12-30).
 1. ~~Résumé~~ — done.
 2. Review the rewritten copy, especially Mera Monitor and Screen Coach. Supply
-   before/after numbers for the 40% load-time claim (`metrics` in
+   before/after numbers for the 30% load-time claim (`metrics` in
    `experience.ts`) and, ideally, real screenshots of the personal projects.
 3. ~~Vercel `SESSION_SECRET`, GitHub `VERCEL_AUTOMATION_BYPASS_SECRET`~~ — done.
 4. ~~Local `.env`~~ — done.

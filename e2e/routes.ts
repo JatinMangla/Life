@@ -1,3 +1,4 @@
+import { demoPath, hostedDemos } from '../app/data/demos';
 import { projects, projectPath } from '../app/data/projects';
 
 /**
@@ -13,5 +14,6 @@ export const pages = [
     name: `${project.shortTitle} case study`,
     path: projectPath(project.slug),
   })),
+  ...hostedDemos.map(slug => ({ name: `${slug} demo`, path: demoPath(slug) })),
   { name: '404', path: '/this-page-does-not-exist' },
 ];

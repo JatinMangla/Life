@@ -1,0 +1,13 @@
+@layer layout {
+  /* Spoken sentences are long; let the table scroll sideways on a phone rather
+     than squeezing each one into a column of single words. */
+  .tableWrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-block: var(--spaceXL);
+
+    & table {
+      min-width: 560px;
+    }
+  }
+}

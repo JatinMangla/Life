@@ -1,0 +1,133 @@
+@layer components {
+  .chart {
+    display: grid;
+    gap: 12px;
+    position: relative;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    list-style: none;
+    font-size: 0.8125rem;
+    color: var(--d-muted);
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--series);
+    flex: none;
+  }
+
+  .chart [data-series='1'] {
+    --series: var(--d-series1);
+  }
+
+  .chart [data-series='2'] {
+    --series: var(--d-series2);
+  }
+
+  .chart [data-series='3'] {
+    --series: var(--d-series3);
+  }
+
+  .plot {
+    position: relative;
+
+    & svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      touch-action: pan-y;
+    }
+  }
+
+  .grid {
+    stroke: var(--d-border);
+  }
+
+  .cursor {
+    stroke: var(--d-muted);
+    stroke-dasharray: 3 3;
+  }
+
+  .tick {
+    fill: var(--d-muted);
+    font-size: 12px;
+
+    @media (--mediaMobile) {
+      font-size: 18px;
+    }
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--series);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .dot {
+    fill: var(--series);
+    stroke: var(--d-card);
+    stroke-width: 2;
+  }
+
+  .bar {
+    fill: var(--series);
+    transition: opacity 0.15s ease;
+
+    &[data-dim='true'] {
+      opacity: 0.45;
+    }
+  }
+
+  .tooltip {
+    position: absolute;
+    top: 0;
+    transform: translateX(12px);
+    display: grid;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--d-border);
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+    color: var(--d-text);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+
+    &[data-flip='true'] {
+      transform: translateX(calc(-100% - 12px));
+    }
+
+    & > span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

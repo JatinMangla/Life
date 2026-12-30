@@ -10,6 +10,7 @@ import { Transition } from '~/components/transition';
 import { ProjectReveal } from './project-reveal';
 import { ProjectPreview } from '~/components/project-preview';
 import { Tilt } from '~/components/tilt';
+import { getDemo } from '~/data/demos';
 import { projects } from '~/data/projects';
 import type { ProjectSlug } from '~/data/projects';
 import { projectModels } from '~/data/project-models';
@@ -60,6 +61,7 @@ export function ProjectHeader({
 }: ProjectHeaderProps) {
   const [stageActive, setStageActive] = useState(false);
   const project = slug ? projects.find(entry => entry.slug === slug) : undefined;
+  const demo = slug && getDemo(slug);
 
   return (
     <Section className={classes(styles.header, className)} as="section">
@@ -89,6 +91,16 @@ export function ProjectHeader({
             </ul>
           )}
           <div className={styles.actions}>
+            {!!demo && (
+              <Button
+                iconHoverShift
+                className={styles.demoButton}
+                iconEnd="arrow-right"
+                href={demo.href}
+              >
+                {demo.label}
+              </Button>
+            )}
             {!!url && (
               <Button
                 secondary

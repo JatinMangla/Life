@@ -25,12 +25,12 @@ describe('project data', () => {
       // A bare OKLCH hue angle, interpolated into oklch(L C <hue>).
       expect(Number(project.hue)).toBeGreaterThanOrEqual(0);
       expect(Number(project.hue)).toBeLessThan(360);
-      expect(['work', 'personal']).toContain(project.kind);
+      expect(['work', 'personal', 'hackathon']).toContain(project.kind);
     }
   });
 
   it('points every personal project at public source, or says why not', () => {
-    for (const project of projects.filter(entry => entry.kind === 'personal')) {
+    for (const project of projects.filter(entry => entry.kind !== 'work')) {
       const record: { repoUrl?: string; access?: string } = project;
 
       expect(record.repoUrl ?? record.access).toBeTruthy();

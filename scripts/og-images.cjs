@@ -46,6 +46,13 @@ const projects = [
     blur: [{ left: 664, top: 290, width: 192, height: 293 }],
   },
   {
+    slug: 'insurance-voice-assistant',
+    title: 'Insurance Voice Assistant',
+    subtitle: 'Hackathon prototype for insurance agents',
+    accent: '#f078c8',
+    stack: ['Next.js', 'FastAPI', 'LangGraph', 'pgvector', 'OpenAI'],
+  },
+  {
     slug: 'analytics-mcp-server',
     title: 'Analytics MCP Server',
     subtitle: 'Claude over OAuth 2.1',
@@ -64,7 +71,7 @@ const projects = [
     title: 'Kundli Predict',
     subtitle: 'Vedic astrology engine with AI readings',
     accent: '#e0b34d',
-    stack: ['Next.js 15', 'TypeScript', 'astronomy-engine', 'Gemini', 'Vitest'],
+    stack: ['Next.js 15', 'TypeScript', 'astronomy-engine', 'Claude API', 'Vitest'],
   },
   {
     slug: 'screen-coach',
