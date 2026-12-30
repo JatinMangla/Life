@@ -5,6 +5,7 @@ import { Experience } from './experience';
 import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
 import { projects, projectPath } from '~/data/projects';
+import type { ProjectKind } from '~/data/projects';
 import { projectModels } from '~/data/project-models';
 import { marqueeTags } from '~/data/skills';
 import { Section } from '~/components/section';
@@ -12,6 +13,12 @@ import { ProjectReveal } from '~/layouts/project/project-reveal';
 import config from '~/config.json';
 import { employer } from '~/data/experience';
 import styles from './home.module.css';
+
+const eyebrows: Record<ProjectKind, string> = {
+  personal: 'Personal project',
+  work: `At ${employer.shortName}`,
+  hackathon: 'Hackathon prototype',
+};
 
 // Prefetch draco decoder wasm
 export const links = () => {
@@ -138,7 +145,7 @@ export const Home = () => {
             model={projectModels[project.slug]}
             stack={project.stack}
             hue={project.hue}
-            eyebrow={project.kind === 'personal' ? 'Personal project' : `At ${employer.shortName}`}
+            eyebrow={eyebrows[project.kind]}
           />
         );
       })}

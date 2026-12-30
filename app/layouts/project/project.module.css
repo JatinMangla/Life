@@ -329,7 +329,10 @@
 
   .linkButton {
     padding-left: var(--spaceXS);
+  }
 
+  .linkButton,
+  .demoButton {
     @media (--mediaUseMotion) {
       opacity: 0;
       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)

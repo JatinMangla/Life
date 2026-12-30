@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
   useFetcher,
   useLoaderData,
+  useLocation,
   useNavigation,
   useRouteError,
 } from '@remix-run/react';
@@ -77,6 +78,8 @@ export default function App() {
   const fetcher = useFetcher();
   const { state } = useNavigation();
   const nonce = useNonce();
+  // A demo is a full-screen app with its own bar; the navbar would cover it.
+  const isDemo = useLocation().pathname.startsWith('/demo/');
 
   // Read the pending theme straight off the in-flight submission so the toggle
   // updates optimistically instead of waiting for the round trip.
@@ -130,7 +133,7 @@ export default function App() {
           <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
             Skip to main content
           </VisuallyHidden>
-          <Navbar />
+          {!isDemo && <Navbar />}
           <main
             id="main-content"
             className={styles.container}

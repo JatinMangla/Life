@@ -183,8 +183,11 @@
   }
 }
 
-.button {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spaceM);
 }
 
 .stage {

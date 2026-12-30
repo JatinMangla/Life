@@ -59,7 +59,7 @@ export const KundliPredict = () => {
                 either. I wanted the two halves separated. The astronomy and the
                 classical rules are deterministic, so they run in the browser where
                 they can be tested against reference values. Interpretation is where a
-                language model is genuinely good, so Gemini reads the complete computed
+                language model is genuinely good, so Claude reads the complete computed
                 chart — and only that part is generated.
               </ProjectSectionText>
             </ProjectTextRow>
@@ -130,8 +130,8 @@ export const KundliPredict = () => {
                 and the calendar all still work.
               </ProjectSectionText>
               <ProjectSectionText>
-                Answers to questions and period predictions are written by Gemini from
-                the full computed chart — dashas, divisional charts, transits and
+                Answers to questions and period predictions are written by Claude, with
+                Gemini as the fallback, from the full computed chart — dashas, divisional charts, transits and
                 ashtakavarga together — rather than from a sun or moon sign. The Rashi
                 deep-dive shows the difference directly: the model gives the general
                 forecast for a moon sign, then checks each point against this specific
@@ -181,7 +181,7 @@ export const KundliPredict = () => {
                   name: 'Online',
                   nodes: [
                     { id: 'auth', label: 'Auth.js v5', detail: 'owner-only sign-in' },
-                    { id: 'llm', label: 'Google Gemini', detail: 'reads the whole chart' },
+                    { id: 'llm', label: 'Claude', detail: 'Gemini as fallback' },
                   ],
                 },
               ]}
@@ -198,7 +198,7 @@ export const KundliPredict = () => {
               <ProjectSectionText>
                 Astronomical code fails quietly. An ayanamsa off by an arc-minute
                 still produces a plausible-looking chart, so &ldquo;it renders&rdquo;
-                proves nothing. The engine carries 38 Vitest unit tests that check
+                proves nothing. More than 140 Vitest unit tests check
                 computed values against known reference points — sankranti dates,
                 planetary positions at fixed instants, and ashtakavarga totals
                 verified against classical tables. Those are the tests that catch a

@@ -14,7 +14,7 @@ export interface ProjectModel {
 }
 
 /** Where a project came from, so the two kinds are never conflated. */
-export type ProjectKind = 'work' | 'personal';
+export type ProjectKind = 'work' | 'personal' | 'hackathon';
 
 export interface Project {
   readonly slug: string;
@@ -109,6 +109,35 @@ export const projects = [
     updatedAt: '2026-09-24',
   },
   {
+    slug: 'insurance-voice-assistant',
+    title: 'Insurance Voice Assistant — SBI Life Agent Prototype',
+    shortTitle: 'Insurance Voice Assistant',
+    description:
+      'A hackathon prototype for agents who sell SBI Life. Speak in English, Hindi or Hinglish and it saves clients, sets reminders and suggests plans with their sources. The AI proposes; the server decides.',
+    roles: [
+      'Full-stack Development',
+      'Voice & LLM Integration',
+      'AI Safety Rules',
+      'Deployment on Azure',
+    ],
+    kind: 'hackathon',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'PostgreSQL + pgvector',
+      'OpenAI',
+      'WebSocket',
+      'Docker',
+    ],
+    hue: '340',
+    access:
+      'A hackathon prototype by a team of two, with invented clients. It is not an SBI Life product and is not connected with SBI Life. The source is private.',
+    updatedAt: '2026-12-30',
+  },
+  {
     slug: 'analytics-mcp-server',
     title: 'Analytics MCP Server — Claude over OAuth 2.1',
     shortTitle: 'Analytics MCP Server',
@@ -167,11 +196,11 @@ export const projects = [
     title: 'Kundli Predict — Vedic Astrology Engine with AI Readings',
     shortTitle: 'Kundli Predict',
     description:
-      'Computes complete birth charts, dashas, transits and a Hindu calendar in the browser, then has Gemini read the whole chart — so the maths is exact and testable, and only the interpretation is generated.',
+      'Computes complete birth charts, dashas, transits and a Hindu calendar in the browser, then has Claude read the whole chart — so the maths is exact and testable, and only the interpretation is generated.',
     roles: [
       'Full-stack Development',
       'Astronomical Computation Engine',
-      'LLM Integration (Gemini)',
+      'LLM Integration (Claude, Gemini)',
       'Bilingual UI (English/Hindi)',
     ],
     kind: 'personal',
@@ -180,6 +209,7 @@ export const projects = [
       'TypeScript',
       'Tailwind CSS 4',
       'astronomy-engine',
+      'Claude API',
       'Google Gemini',
       'Dexie / IndexedDB',
       'Auth.js v5',
@@ -189,8 +219,8 @@ export const projects = [
     liveUrl: 'https://predict-five-blue.vercel.app',
     repoUrl: 'https://github.com/JatinMangla/predict',
     access:
-      'Sign-in is restricted to the owner’s account. Profiles stay on the device; readings send the computed chart to Gemini.',
-    updatedAt: '2026-09-24',
+      'Sign-in is restricted to the owner’s account. Profiles stay on the device; readings send the computed chart to Claude, or to Gemini as a fallback.',
+    updatedAt: '2026-12-30',
   },
   {
     slug: 'screen-coach',

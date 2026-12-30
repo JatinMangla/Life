@@ -2,6 +2,7 @@ import { Button } from '~/components/button';
 import { ProjectPreview } from '~/components/project-preview';
 import { Section } from '~/components/section';
 import { ProjectReveal } from '~/layouts/project/project-reveal';
+import { getDemo } from '~/data/demos';
 import { useInViewport } from '~/hooks';
 import { useMediaQuery } from '~/hooks/useMediaQuery';
 import { useRef, useState } from 'react';
@@ -57,6 +58,7 @@ export function ProjectSummary({
   // wakes up while it crosses the middle of the screen instead.
   const centred = useInViewport(cardRef, false, { rootMargin: '-35% 0px -35% 0px' }, isTouch);
   const active = isTouch ? centred : hovered;
+  const demo = getDemo(slug);
   const titleId = `${id}-title`;
   const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -116,9 +118,16 @@ export function ProjectSummary({
                 </li>
               )}
             </ul>
-            <Button iconHoverShift href={buttonLink} iconEnd="arrow-right" className={styles.button}>
-              {buttonText}
-            </Button>
+            <div className={styles.actions}>
+              <Button iconHoverShift href={buttonLink} iconEnd="arrow-right">
+                {buttonText}
+              </Button>
+              {!!demo && (
+                <Button secondary iconHoverShift href={demo.href} icon="chevron-right">
+                  {demo.label}
+                </Button>
+              )}
+            </div>
           </div>
           <div className={styles.stage}>
             <ProjectPreview
