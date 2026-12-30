@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
-    "@react-three/fiber": "^8.18.0",
+    "@react-three/fiber": "^9.8.2",
     "@remix-run/node": "^2.15.3",
     "@remix-run/react": "^2.7.1",
     "@vercel/analytics": "^2.0.1",
