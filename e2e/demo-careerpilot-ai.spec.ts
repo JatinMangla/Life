@@ -18,8 +18,19 @@ const open = async (page: Page) => {
   await page.waitForLoadState('networkidle');
 };
 
-const nav = (page: Page, view: string) =>
-  page.getByRole('navigation', { name: 'CareerPilot AI' }).locator(`a[href="#/${view}"]`).click();
+/** Below tablet width the navigation is a drawer behind the Menu button. */
+const openMenu = async (page: Page) => {
+  const menu = page.getByRole('button', { name: /^Menu, current screen/ });
+  if (await menu.isVisible()) await menu.click();
+};
+
+const nav = async (page: Page, view: string) => {
+  await openMenu(page);
+  await page
+    .getByRole('navigation', { name: 'CareerPilot AI' })
+    .locator(`a[href="#/${view}"]`)
+    .click();
+};
 
 const heading = (page: Page, name: string | RegExp) =>
   page.getByRole('heading', { level: 1, name });

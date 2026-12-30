@@ -14,8 +14,19 @@ async function open(page: Page, hash = '') {
   await page.waitForLoadState('networkidle');
 }
 
+/** Below tablet width the navigation is a drawer behind the Menu button. */
+const openMenu = async (page: Page) => {
+  const menu = page.getByRole('button', { name: /^Menu, current screen/ });
+  if (await menu.isVisible()) await menu.click();
+};
+
 const nav = (page: Page, name: string) =>
-  page.getByRole('navigation').getByRole('link', { name: new RegExp(`^${name}`) });
+  page.getByRole('navigation', { includeHidden: true }).getByRole('link', { name: new RegExp(`^${name}`), includeHidden: true });
+
+const visit = async (page: Page, name: string) => {
+  await openMenu(page);
+  await nav(page, name).click();
+};
 
 test('every screen opens from the navigation', async ({ page }) => {
   await open(page);
@@ -28,7 +39,7 @@ test('every screen opens from the navigation', async ({ page }) => {
     ['State', 'state', 'Stored state'],
     ['Chat', 'chat', 'Ask about your team'],
   ]) {
-    await nav(page, label!).click();
+    await visit(page, label!);
     await expect(view(page, id!).getByRole('heading', { level: 1 })).toHaveText(heading!);
   }
 });
@@ -100,7 +111,7 @@ test('rails refuse, skip and name, and screenshot access is logged', async ({ pa
   await rails.getByLabel('Durable state store configured').uncheck();
   await expect(rails.getByText('Start-up aborted')).toBeVisible();
 
-  await nav(page, 'Audit log').click();
+  await visit(page, 'Audit log');
   await view(page, 'audit').getByRole('button', { name: /^Screenshots/ }).click();
   await expect(view(page, 'audit').getByText('10 screenshot paths')).toBeVisible();
 });
@@ -135,6 +146,6 @@ test('reset restores the sample data', async ({ page }) => {
   await expect(page.getByText('There are 3 pending time claims.')).toBeVisible();
   await page.getByRole('button', { name: 'Reset demo' }).click();
   await expect(page.getByText('Pick a question, or type your own.')).toBeVisible();
-  await nav(page, 'Audit log').click();
+  await visit(page, 'Audit log');
   await expect(view(page, 'audit').getByText(/Nothing logged yet/)).toBeVisible();
 });
