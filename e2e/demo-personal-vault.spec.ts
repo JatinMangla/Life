@@ -13,12 +13,27 @@ const openDemo = async (page: Page, view = '') => {
   await page.waitForLoadState('networkidle');
 };
 
+/** Below tablet width the navigation is a drawer behind the Menu button. */
+const openMenu = async (page: Page) => {
+  const menu = page.getByRole('button', { name: /^Menu, current screen/ });
+  if (await menu.isVisible()) await menu.click();
+};
+
 const nav = (page: Page, name: RegExp) =>
-  page.getByRole('navigation', { name: 'Personal Vault' }).getByRole('link', { name });
+  page.getByRole('navigation', { name: 'Personal Vault', includeHidden: true }).getByRole('link', { name, includeHidden: true });
+
+const visit = async (page: Page, name: RegExp) => {
+  await openMenu(page);
+  await nav(page, name).click();
+};
+
+/** The button exists only while unlocked; on a phone it sits in the closed drawer. */
+const expectUnlocked = (page: Page) =>
+  expect(page.getByRole('button', { name: 'Lock now', includeHidden: true })).toBeAttached();
 
 const unlock = async (page: Page) => {
   await page.getByRole('button', { name: 'Unlock', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Lock now' })).toBeVisible();
+  await expectUnlocked(page);
 };
 
 test('opens every screen from the navigation', async ({ page }) => {
@@ -35,7 +50,7 @@ test('opens every screen from the navigation', async ({ page }) => {
     [/Security/, 'Security'],
     [/Overview/, 'Overview'],
   ] as const) {
-    await nav(page, link).click();
+    await visit(page, link);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
   }
 
@@ -104,19 +119,19 @@ test('shows ciphertext, rejects tampering, changes and recovers the passphrase',
   await page.getByRole('button', { name: 'Flip one bit and decrypt' }).click();
   await expect(page.getByText(/authentication tag did not match/)).toBeVisible();
 
-  await nav(page, /Security/).click();
+  await visit(page, /Security/);
   await page.getByRole('button', { name: 'Change passphrase' }).click();
   await expect(page.getByText('Wrapped key after')).toBeVisible();
 
   await page.getByRole('button', { name: 'Lock the vault' }).click();
-  await nav(page, /^Documents/).click();
+  await visit(page, /^Documents/);
   await page.getByLabel('Passphrase', { exact: true }).fill(PASSPHRASE);
   await page.getByRole('button', { name: 'Unlock', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Incorrect passphrase');
 
   await page.getByRole('button', { name: 'Forgot passphrase?' }).click();
   await page.getByRole('button', { name: 'Recover and set passphrase' }).click();
-  await expect(page.getByRole('button', { name: 'Lock now' })).toBeVisible();
+  await expectUnlocked(page);
 });
 
 test('photos, backups and status react, and Reset restores them', async ({ page }) => {
@@ -129,7 +144,7 @@ test('photos, backups and status react, and Reset restores them', async ({ page 
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(favourites).toContainText('3');
 
-  await nav(page, /Backups/).click();
+  await visit(page, /Backups/);
   await expect(page.getByText('Not yet checked')).toBeVisible();
   await page.getByRole('button', { name: 'Simulate integrity check' }).click();
   await expect(page.getByTestId('run-result')).toContainText('no errors');
@@ -137,17 +152,17 @@ test('photos, backups and status react, and Reset restores them', async ({ page 
   await page.getByRole('button', { name: 'Simulate restore drill' }).click();
   await expect(page.getByTestId('run-result')).toContainText('database only');
 
-  await nav(page, /Status/).click();
+  await visit(page, /Status/);
   await page.getByRole('button', { name: 'Stopped, 40 min' }).click();
   await expect(page.getByRole('alert')).toContainText('Metrics are stale');
-  await nav(page, /Overview/).click();
+  await visit(page, /Overview/);
   await expect(page.getByText('Critical').first()).toBeVisible();
 
   await page.getByRole('button', { name: 'Reset demo' }).click();
   await expect(page.getByText('Critical')).toHaveCount(0);
-  await nav(page, /Photos/).click();
+  await visit(page, /Photos/);
   await expect(favourites).toContainText('2');
-  await nav(page, /Backups/).click();
+  await visit(page, /Backups/);
   await expect(page.getByText('Not yet checked')).toBeVisible();
 });
 
