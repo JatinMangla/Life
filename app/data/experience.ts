@@ -42,7 +42,7 @@ export const metrics = {
     label: 'active users on Mera Monitor',
   },
   loadTimeReduction: {
-    value: '40%',
+    value: '30%',
     label: 'reduction in initial load time',
     method: 'Lighthouse, throttled 4G profile, measured before and after',
   },
